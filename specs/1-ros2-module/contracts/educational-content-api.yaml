@@ -1,0 +1,131 @@
+# Educational Content API Contract
+
+## Purpose
+This contract defines the interface for the educational content system that will serve the ROS 2 book content to students.
+
+## Endpoints
+
+### GET /api/chapters
+Retrieve all available chapters in the ROS 2 book
+
+**Request**:
+- Method: GET
+- Path: /api/chapters
+- Headers: None required
+- Query Parameters: None
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "chapters": [
+    {
+      "id": "ros2-nodes-topics-services",
+      "title": "ROS 2 Nodes, Topics, and Services",
+      "description": "Learn about the fundamental concepts of ROS 2 communication",
+      "order": 1,
+      "learning_objectives": [
+        "Understand the concept of nodes in ROS 2",
+        "Learn how topics enable communication between nodes",
+        "Explore services for request-response communication"
+      ]
+    },
+    {
+      "id": "python-agents-rclpy",
+      "title": "Python Agents with rclpy",
+      "description": "Implement ROS 2 nodes using Python and the rclpy client library",
+      "order": 2,
+      "learning_objectives": [
+        "Create ROS 2 nodes using Python",
+        "Implement publishers and subscribers in Python",
+        "Use rclpy for ROS 2 client functionality"
+      ]
+    },
+    {
+      "id": "humanoid-urdf-modeling",
+      "title": "Humanoid Modeling with URDF",
+      "description": "Model humanoid robots using the Unified Robot Description Format",
+      "order": 3,
+      "learning_objectives": [
+        "Understand URDF for robot modeling",
+        "Create links and joints for humanoid robots",
+        "Visualize robot models in simulation"
+      ]
+    }
+  ]
+}
+```
+
+### GET /api/chapters/{chapterId}
+Retrieve content for a specific chapter
+
+**Request**:
+- Method: GET
+- Path: /api/chapters/{chapterId}
+- Headers: None required
+- Path Parameters:
+  - chapterId: String identifier for the chapter
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "ros2-nodes-topics-services",
+  "title": "ROS 2 Nodes, Topics, and Services",
+  "content": "# Chapter 1: ROS 2 Nodes, Topics, and Services\n\n## Introduction\n...",
+  "sections": [
+    {
+      "title": "Introduction to ROS 2",
+      "content": "ROS 2 (Robot Operating System 2) is...",
+      "code_examples": [
+        {
+          "language": "python",
+          "code": "# Example Python code\nimport rclpy\n...",
+          "description": "Basic ROS 2 node example"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Create a Simple Publisher",
+      "description": "Implement a publisher node that sends messages to a topic",
+      "difficulty": "beginner"
+    }
+  ]
+}
+```
+
+### GET /api/code-examples/{chapterId}
+Retrieve code examples for a specific chapter
+
+**Request**:
+- Method: GET
+- Path: /api/code-examples/{chapterId}
+- Headers: None required
+- Path Parameters:
+  - chapterId: String identifier for the chapter
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "chapter_id": "python-agents-rclpy",
+  "examples": [
+    {
+      "id": "simple-publisher",
+      "title": "Simple Publisher Node",
+      "language": "python",
+      "code": "import rclpy\nfrom std_msgs.msg import String\n\n...",
+      "description": "A basic publisher node that sends messages",
+      "expected_output": "Messages published to the topic"
+    }
+  ]
+}
+```

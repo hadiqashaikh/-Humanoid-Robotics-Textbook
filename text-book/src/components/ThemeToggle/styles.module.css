@@ -1,0 +1,47 @@
+.themeToggle {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ifm-menu-color-background);
+  transition: background var(--ifm-transition-fast) var(--ifm-transition-timing-default);
+}
+
+.themeToggle:hover {
+  background: var(--ifm-menu-color-background-hover);
+}
+
+.themeToggleIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--ifm-menu-color);
+  transition: color var(--ifm-transition-fast) var(--ifm-transition-timing-default);
+}
+
+/* Light theme specific styles */
+.themeToggle.light {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.themeToggle.light:hover {
+  background: var(--ifm-color-emphasis-300);
+}
+
+.themeToggle.light .themeToggleIcon {
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* Dark theme specific styles */
+.themeToggle.dark {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.themeToggle.dark:hover {
+  background: var(--ifm-color-emphasis-300);
+}
+
+.themeToggle.dark .themeToggleIcon {
+  color: var(--ifm-color-emphasis-700);
+}

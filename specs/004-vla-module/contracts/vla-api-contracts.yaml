@@ -1,0 +1,224 @@
+# VLA System API Contracts
+
+## Overview
+This document defines the API contracts for the Vision-Language-Action (VLA) system interfaces. These contracts specify how different components of the VLA system interact with each other.
+
+## Voice Command Processing Interface
+
+### Process Voice Command
+```
+POST /api/vla/voice/process
+```
+
+#### Request
+```json
+{
+  "audio_data": "base64_encoded_audio",
+  "student_id": "string",
+  "timestamp": "ISO8601"
+}
+```
+
+#### Response
+```json
+{
+  "command_id": "string",
+  "transcribed_text": "string",
+  "confidence": "float (0.0-1.0)",
+  "intent": "string",
+  "parameters": "object",
+  "status": "string (success|error)"
+}
+```
+
+#### Error Response
+```json
+{
+  "error_code": "string",
+  "message": "string",
+  "details": "object"
+}
+```
+
+## Vision Data Processing Interface
+
+### Process Vision Data
+```
+POST /api/vla/vision/process
+```
+
+#### Request
+```json
+{
+  "image_data": "base64_encoded_image",
+  "camera_source": "string",
+  "timestamp": "ISO8601",
+  "context": "string (optional)"
+}
+```
+
+#### Response
+```json
+{
+  "vision_id": "string",
+  "objects_detected": [
+    {
+      "name": "string",
+      "confidence": "float (0.0-1.0)",
+      "bbox": {
+        "x": "float",
+        "y": "float",
+        "width": "float",
+        "height": "float"
+      },
+      "spatial_relationships": "array"
+    }
+  ],
+  "environment_context": "string",
+  "status": "string (success|error)"
+}
+```
+
+## Language Model Interface
+
+### Process Natural Language Command
+```
+POST /api/vla/language/process
+```
+
+#### Request
+```json
+{
+  "text": "string",
+  "vision_context": "object (optional)",
+  "previous_context": "array (optional)",
+  "student_id": "string"
+}
+```
+
+#### Response
+```json
+{
+  "response_id": "string",
+  "processed_intent": "string",
+  "action_sequence": [
+    {
+      "action_type": "string",
+      "parameters": "object",
+      "confidence": "float (0.0-1.0)"
+    }
+  ],
+  "context_update": "string",
+  "status": "string (success|error)"
+}
+```
+
+## ROS 2 Action Interface
+
+### Execute Robot Action
+```
+POST /api/vla/action/execute
+```
+
+#### Request
+```json
+{
+  "action_type": "string (navigation|manipulation|perception)",
+  "parameters": "object",
+  "robot_id": "string",
+  "student_id": "string"
+}
+```
+
+#### Response
+```json
+{
+  "action_id": "string",
+  "execution_status": "string (pending|executing|completed|failed)",
+  "feedback_endpoint": "string",
+  "estimated_completion": "integer (seconds)"
+}
+```
+
+### Get Action Status
+```
+GET /api/vla/action/{action_id}/status
+```
+
+#### Response
+```json
+{
+  "action_id": "string",
+  "status": "string (pending|executing|completed|failed)",
+  "progress": "float (0.0-1.0)",
+  "feedback": "object",
+  "completion_time": "ISO8601 (if completed)"
+}
+```
+
+## VLA Pipeline Interface
+
+### Initialize VLA Pipeline
+```
+POST /api/vla/pipeline/init
+```
+
+#### Request
+```json
+{
+  "pipeline_config": {
+    "voice_enabled": "boolean",
+    "vision_enabled": "boolean",
+    "llm_enabled": "boolean",
+    "student_id": "string"
+  }
+}
+```
+
+#### Response
+```json
+{
+  "pipeline_id": "string",
+  "status": "string (initialized|error)",
+  "input_endpoints": {
+    "voice": "string (URL)",
+    "vision": "string (URL)",
+    "language": "string (URL)"
+  },
+  "output_endpoints": {
+    "actions": "string (URL)",
+    "feedback": "string (URL)"
+  }
+}
+```
+
+## Student Progress Interface
+
+### Record Student Progress
+```
+POST /api/vla/student/{student_id}/progress
+```
+
+#### Request
+```json
+{
+  "module_id": "string",
+  "chapter_id": "string",
+  "exercise_id": "string",
+  "completion_status": "string (started|in_progress|completed)",
+  "performance_metrics": {
+    "accuracy": "float (0.0-1.0)",
+    "time_taken": "integer (seconds)",
+    "attempts": "integer"
+  }
+}
+```
+
+#### Response
+```json
+{
+  "progress_id": "string",
+  "status": "string (success|error)",
+  "updated_proficiency": "float (0.0-1.0)"
+}
+```

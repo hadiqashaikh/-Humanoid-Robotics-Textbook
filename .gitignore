@@ -1,0 +1,85 @@
+# Isaac Sim specific files
+isaac-sim/
+isaac-sim-*
+Isaac-Sim-*
+isaac_sim/
+isaac_sim_*/
+isaac-sim-*.zip
+isaac-sim-*.tar.gz
+
+# Isaac ROS specific files
+isaac_ros_*/
+isaac_ros_ws/
+isaac_ros_ws_*/
+
+# Docker related
+docker/
+Dockerfile*
+docker-compose*
+*.dockerignore
+
+# ROS 2 specific
+*.log
+*.log.*
+*.db3
+*.db3-shm
+*.db3-wal
+build/
+install/
+log/
+
+# Docusaurus
+node_modules/
+.DS_Store
+.env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+dist/
+build/
+coverage/
+.nyc_output/
+.next/
+out/
+.craft/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git/modules/
+.pytest_cache/
+.hypothesis/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

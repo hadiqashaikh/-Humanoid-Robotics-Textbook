@@ -1,0 +1,182 @@
+# Simulation API Contract
+
+## Purpose
+This contract defines the interface for the simulation content system that will serve the digital twin book content to students, including access to simulation examples and resources.
+
+## Endpoints
+
+### GET /api/chapters
+Retrieve all available chapters in the digital twin book
+
+**Request**:
+- Method: GET
+- Path: /api/chapters
+- Headers: None required
+- Query Parameters: None
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "chapters": [
+    {
+      "id": "physics-simulation-gazebo",
+      "title": "Physics Simulation in Gazebo",
+      "description": "Learn about physics simulation with gravity, collisions, and environments",
+      "order": 1,
+      "learning_objectives": [
+        "Understand Gazebo physics engine capabilities",
+        "Implement realistic gravity and collision detection",
+        "Create simulation environments for humanoid robots"
+      ]
+    },
+    {
+      "id": "unity-digital-twins",
+      "title": "High-Fidelity Digital Twins with Unity",
+      "description": "Build high-fidelity digital twins using Unity for visualization",
+      "order": 2,
+      "learning_objectives": [
+        "Create Unity scenes for digital twin visualization",
+        "Integrate Unity with ROS 2 for real-time synchronization",
+        "Implement high-fidelity rendering for digital twins"
+      ]
+    },
+    {
+      "id": "sensor-simulation",
+      "title": "Sensor Simulation",
+      "description": "Simulate various sensors including LiDAR, depth cameras, and IMUs",
+      "order": 3,
+      "learning_objectives": [
+        "Configure LiDAR sensors in simulation environments",
+        "Implement depth camera simulation",
+        "Model IMU sensors with realistic noise characteristics"
+      ]
+    }
+  ]
+}
+```
+
+### GET /api/chapters/{chapterId}
+Retrieve content for a specific chapter
+
+**Request**:
+- Method: GET
+- Path: /api/chapters/{chapterId}
+- Headers: None required
+- Path Parameters:
+  - chapterId: String identifier for the chapter
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "physics-simulation-gazebo",
+  "title": "Physics Simulation in Gazebo",
+  "content": "# Chapter 1: Physics Simulation in Gazebo\n\n## Introduction\n...",
+  "sections": [
+    {
+      "title": "Introduction to Gazebo Physics",
+      "content": "Gazebo provides a physics engine that simulates real-world physics...",
+      "code_examples": [
+        {
+          "language": "sdf",
+          "code": "<?xml version=\"1.0\" ?>\n<sdf version=\"1.7\">\n...",
+          "description": "Basic SDF world file with physics properties"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Create a Basic Gazebo World",
+      "description": "Implement a simple world with gravity and collision detection",
+      "difficulty": "beginner"
+    }
+  ]
+}
+```
+
+### GET /api/simulations/{simulationId}
+Retrieve simulation example for a specific topic
+
+**Request**:
+- Method: GET
+- Path: /api/simulations/{simulationId}
+- Headers: None required
+- Path Parameters:
+  - simulationId: String identifier for the simulation
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "humanoid-walking-simulation",
+  "title": "Humanoid Walking Simulation",
+  "description": "Complete simulation example of a humanoid robot walking",
+  "simulation_type": "gazebo",
+  "files": [
+    {
+      "path": "worlds/humanoid_world.sdf",
+      "type": "world",
+      "description": "Gazebo world file with humanoid robot"
+    },
+    {
+      "path": "models/humanoid.urdf",
+      "type": "model",
+      "description": "URDF model of the humanoid robot"
+    },
+    {
+      "path": "launch/humanoid_sim.launch.py",
+      "type": "launch",
+      "description": "ROS 2 launch file for the simulation"
+    }
+  ],
+  "dependencies": [
+    "ros-humble-gazebo-ros-pkgs",
+    "gz-harmonic"
+  ]
+}
+```
+
+### GET /api/sensors/{sensorType}
+Retrieve information about a specific sensor type simulation
+
+**Request**:
+- Method: GET
+- Path: /api/sensors/{sensorType}
+- Headers: None required
+- Path Parameters:
+  - sensorType: String type of sensor (lidar, depth_camera, imu)
+
+**Response**:
+- Status: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "type": "lidar",
+  "name": "3D LiDAR Simulation",
+  "description": "Simulated 3D LiDAR sensor for environment perception",
+  "parameters": {
+    "range": 10.0,
+    "resolution": 0.25,
+    "rays": 640,
+    "update_rate": 10.0
+  },
+  "ros_topic": "/scan",
+  "message_type": "sensor_msgs/LaserScan",
+  "examples": [
+    {
+      "title": "Basic LiDAR Configuration",
+      "code": "<sensor name=\"lidar\" type=\"ray\">\n...",
+      "description": "SDF configuration for a basic LiDAR sensor"
+    }
+  ]
+}
+```

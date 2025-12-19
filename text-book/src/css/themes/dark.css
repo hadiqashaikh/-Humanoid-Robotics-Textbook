@@ -1,0 +1,124 @@
+/* Dark theme CSS custom properties */
+:root {
+  /* Background colors */
+  --ifm-color-background: #1A1A1A; /* Dark neutral background (not pure black) */
+  --ifm-color-background-secondary: #242424; /* Secondary background */
+  --ifm-color-background-alt: #2D2D2D; /* Alternative background (cards, etc.) */
+
+  /* Text colors */
+  --ifm-color-text-primary: #F0F0F0; /* Primary text color (soft white) */
+  --ifm-color-text-secondary: #CCCCCC; /* Secondary text color (light gray) */
+  --ifm-color-text-tertiary: #AAAAAA; /* Tertiary text color */
+  --ifm-color-text-inverse: #000000; /* Inverse text color */
+
+  /* Border colors */
+  --ifm-color-border: #333333; /* Primary border color */
+  --ifm-color-border-secondary: #444444; /* Secondary border color */
+  --ifm-color-border-alt: #2A2A2A; /* Alternative border color */
+
+  /* Code block colors */
+  --ifm-color-code-background: #2A2A2A; /* Code block background */
+  --ifm-color-code-background-dark: #222222; /* Darker code background */
+  --ifm-color-code-text: #F0F0F0; /* Code text color */
+
+  /* Shadow colors */
+  --ifm-color-shadow: rgba(0, 0, 0, 0.3); /* Default shadow */
+  --ifm-color-shadow-heavy: rgba(0, 0, 0, 0.5); /* Heavy shadow */
+
+  /* Emphasis colors */
+  --ifm-color-emphasis-0: #FFFFFF; /* Full emphasis */
+  --ifm-color-emphasis-100: rgba(255, 255, 255, 0.02); /* Minimal emphasis */
+  --ifm-color-emphasis-200: rgba(255, 255, 255, 0.04); /* Low emphasis */
+  --ifm-color-emphasis-300: rgba(255, 255, 255, 0.08); /* Medium-low emphasis */
+  --ifm-color-emphasis-400: rgba(255, 255, 255, 0.12); /* Medium emphasis */
+  --ifm-color-emphasis-500: rgba(255, 255, 255, 0.38); /* Medium-high emphasis */
+  --ifm-color-emphasis-600: rgba(255, 255, 255, 0.54); /* High emphasis */
+  --ifm-color-emphasis-700: rgba(255, 255, 255, 0.87); /* Very high emphasis */
+  --ifm-color-emphasis-800: rgba(255, 255, 255, 0.95); /* Near full emphasis */
+  --ifm-color-emphasis-900: rgba(255, 255, 255, 0.98); /* Almost full emphasis */
+  --ifm-color-emphasis-1000: #FFFFFF; /* Full emphasis inverted */
+
+  /* Primary colors */
+  --ifm-color-primary: #4da8d1; /* Light blue primary for contrast */
+  --ifm-color-primary-dark: #3a8cb4; /* Darker primary */
+  --ifm-color-primary-darker: #2c7da3; /* Even darker primary */
+  --ifm-color-primary-darkest: #1f6a8c; /* Darkest primary */
+  --ifm-color-primary-light: #6ab5dd; /* Lighter primary */
+  --ifm-color-primary-lighter: #87c2e6; /* Even lighter primary */
+  --ifm-color-primary-lightest: #a4d0f0; /* Lightest primary */
+
+  /* Secondary colors */
+  --ifm-color-secondary: #4a4a4a; /* Dark gray secondary */
+  --ifm-color-secondary-dark: #3a3a3a; /* Darker secondary */
+  --ifm-color-secondary-darker: #2a2a2a; /* Even darker secondary */
+  --ifm-color-secondary-darkest: #1a1a1a; /* Darkest secondary */
+  --ifm-color-secondary-light: #5a5a5a; /* Lighter secondary */
+  --ifm-color-secondary-lighter: #6a6a6a; /* Even lighter secondary */
+  --ifm-color-secondary-lightest: #7a7a7a; /* Lightest secondary */
+}
+
+/* Dark theme specific overrides */
+[data-theme='dark'] {
+  --ifm-color-background: #1A1A1A;
+  --ifm-color-text-primary: #F0F0F0;
+  --ifm-color-border: #333333;
+  --ifm-color-code-background: #2A2A2A;
+}
+
+/* Typography for dark theme */
+[data-theme='dark'] {
+  body {
+    background-color: var(--ifm-color-background);
+    color: var(--ifm-color-text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--ifm-color-text-primary);
+  }
+
+  p, div, span, li {
+    color: var(--ifm-color-text-primary);
+  }
+
+  a {
+    color: var(--ifm-color-primary);
+  }
+
+  .navbar {
+    background-color: var(--ifm-color-background-alt);
+    border-bottom: 1px solid var(--ifm-color-border);
+  }
+
+  .footer {
+    background-color: var(--ifm-color-background-alt);
+    border-top: 1px solid var(--ifm-color-border);
+  }
+
+  .menu__link,
+  .menu__list-item-collapsible > a {
+    color: var(--ifm-color-text-primary);
+  }
+
+  .theme-code-block {
+    background-color: var(--ifm-color-code-background);
+  }
+
+  blockquote {
+    background-color: var(--ifm-color-background-secondary);
+    border-left: 4px solid var(--ifm-color-primary);
+  }
+
+  table {
+    background-color: var(--ifm-color-background-alt);
+    border: 1px solid var(--ifm-color-border);
+  }
+
+  th, td {
+    border: 1px solid var(--ifm-color-border);
+  }
+
+  .card {
+    background-color: var(--ifm-color-background-alt);
+    border: 1px solid var(--ifm-color-border);
+  }
+}
